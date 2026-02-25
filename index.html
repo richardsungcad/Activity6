@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math in jQuery</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #85d5de;
+}
+
+        /* MAIN HEADER */
+        .header {
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        /* TOP BAR */
+        .header-top {
+            max-width: 1200px;
+            margin: auto;
+            padding: 30px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* LOGO */
+        .logo h1 {
+            font-size: 50px;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .logo span {
+            font-size: 15px;
+            color: #ff4c4c;
+            letter-spacing: 4px;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: right;
+        }
+
+        .phone {
+            font-size: 20px;
+            color: #ff4c4c;
+            font-weight: bold;
+        }
+
+        .address {
+            font-size: 12px;
+            color: #555;
+        }
+
+        /* SOCIAL ICONS */
+        .social-icons {
+            margin-top: 6px;
+        }
+
+        .social-icons a {
+            text-decoration: none;
+        }
+
+        .social-icons i {
+            font-size: 18px;
+            margin-left: 10px;
+            color: #ff4c4c;
+            cursor: pointer;
+        }
+
+        /* NAV BAR */
+        .navbar {
+            background: #000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 22px;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #ff4c4c;
+        }
+
+        /* RIGHT ICONS */
+        .nav-icons {
+            padding-right: 15px;
+        }
+
+        .nav-icons i {
+            color: #ff4c4c;
+            font-size: 20px;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+        .content {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .instruction {
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .input-container {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #f9f9f9;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: normal;
+        }
+
+        input[type="text"] {
+            padding: 5px;
+            border: 1px solid #999;
+            width: 150px;
+        }
+
+        select {
+            padding: 5px;
+            border: 1px solid #999;
+        }
+
+        button {
+            padding: 6px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #999;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .result-display {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 15px 0;
+            background-color: #f9f9f9;
+            display: none;
+        }
+
+        .result-display.show {
+            display: block;
+        }
+
+        .result-line {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+
+        .result-label {
+            font-weight: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <!-- TOP SECTION -->
+    <div class="header-top">
+        <div class="logo">
+            <h1>RICHARD B. SUNGCAD</h1>
+            <span>OUTPUT</span>
+        </div>
+
+        <div class="contact">
+            <div class="phone">
+                <i class="fas fa-phone"></i> +639614532994
+            </div>
+            <div class="address">
+                Purok Lower Bagong Silang, Balangasan District, Pagadian City, Philippines
+            </div>
+            <div class="social-icons">
+                <a href="https://facebook.com/terrychard1845" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://instagram.com/terry_rich1845" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/" target="_blank">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-links">
+                <a href="#" class="active">Home</a>
+         
+            </div>
+
+            <div class="nav-icons">
+                <i class="fas fa-shopping-bag"></i>
+                <i class="far fa-heart"></i>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="content">
+    <h2>Math in jQuery</h2>
+    
+    <div class="input-container">
+        <div class="input-group">
+            <label for="firstNumber">First Number:</label>
+            <input type="text" id="firstNumber" placeholder="">
+            
+            <select id="operator">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="/">/</option>
+                <option value="*">*</option>
+            </select>
+
+            <label for="secondNumber">Second Number:</label>
+            <input type="text" id="secondNumber" placeholder="">
+            
+            <button id="solveBtn">Solve</button>
+        </div>
+    </div>
+
+    
+        <div class="result-line">
+            <span class="result-label">Result: <span id="resultValue"></span></span>
+        </div>
+    </div>
+</div>
+
+    <script>
+        $(document).ready(function() {
+            let currentOperator = '+';
+
+            // Handle solve button click
+            $('#solveBtn').click(function() {
+                const firstNum = parseFloat($('#firstNumber').val());
+                const secondNum = parseFloat($('#secondNumber').val());
+                currentOperator = $('#operator').val();
+
+                if (isNaN(firstNum) || isNaN(secondNum)) {
+                    alert('Please enter valid numbers');
+                    return;
+                }
+
+                let result;
+
+                switch(currentOperator) {
+                    case '+':
+                        result = firstNum + secondNum;
+                        break;
+                    case '-':
+                        result = firstNum - secondNum;
+                        break;
+                    case '/':
+                        if (secondNum === 0) {
+                            alert('Cannot divide by zero');
+                            return;
+                        }
+                        result = firstNum / secondNum;
+                        break;
+                    case '*':
+                        result = firstNum * secondNum;
+                        break;
+                    default:
+                        result = 0;
+                }
+
+                // Display results
+                $('#resultFirstNumber').val(firstNum);
+                $('#resultOperator').val(currentOperator);
+                $('#resultSecondNumber').val(secondNum);
+                $('#resultValue').text(result);
+                
+                // Show result display
+                $('.result-display').addClass('show');
+            });
+        });
+    </script>
+</body>
+</html>
